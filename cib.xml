@@ -1,0 +1,94 @@
+<cib crm_feature_set="3.20.0" validate-with="pacemaker-4.0" epoch="18" num_updates="32" admin_epoch="0" cib-last-written="Tue Dec 15 12:02:26 2026" update-origin="n2" update-client="hacluster" update-user="hacluster" have-quorum="1" dc-uuid="2">
+  <configuration>
+    <crm_config>
+      <cluster_property_set id="cib-bootstrap-options">
+        <nvpair id="cib-bootstrap-options-have-watchdog" name="have-watchdog" value="false"/>
+        <nvpair id="cib-bootstrap-options-dc-version" name="dc-version" value="3.0.0-3.0.0"/>
+        <nvpair id="cib-bootstrap-options-cluster-infrastructure" name="cluster-infrastructure" value="corosync"/>
+        <nvpair id="cib-bootstrap-options-cluster-name" name="cluster-name" value="oreade-ha"/>
+        <nvpair id="cib-bootstrap-options-stonith-enabled" name="stonith-enabled" value="false"/>
+        <nvpair id="cib-bootstrap-options-no-quorum-policy" name="no-quorum-policy" value="ignore"/>
+        <nvpair id="cib-bootstrap-options-last-lrm-refresh" name="last-lrm-refresh" value="1797332546"/>
+      </cluster_property_set>
+    </crm_config>
+    <nodes>
+      <node id="1" uname="n1">
+        <instance_attributes id="nodes-1"/>
+      </node>
+      <node id="2" uname="n2">
+        <instance_attributes id="nodes-2"/>
+      </node>
+    </nodes>
+    <resources>
+      <group id="oreade_web">
+        <primitive id="oreade_vip" class="ocf" type="IPaddr2" provider="heartbeat">
+          <instance_attributes id="oreade_vip-instance_attributes">
+            <nvpair id="oreade_vip-instance_attributes-cidr_netmask" name="cidr_netmask" value="24"/>
+            <nvpair id="oreade_vip-instance_attributes-ip" name="ip" value="192.168.56.100"/>
+            <nvpair id="oreade_vip-instance_attributes-nic" name="nic" value="enp0s8"/>
+          </instance_attributes>
+          <operations>
+            <op name="monitor" interval="10s" timeout="20s" id="oreade_vip-monitor-interval-10s"/>
+            <op name="start" interval="0s" timeout="20s" id="oreade_vip-start-interval-0s"/>
+            <op name="stop" interval="0s" timeout="20s" id="oreade_vip-stop-interval-0s"/>
+          </operations>
+        </primitive>
+        <primitive id="oreade_nginx" class="systemd" type="nginx">
+          <operations>
+            <op name="monitor" interval="15s" timeout="30s" id="oreade_nginx-monitor-interval-15s"/>
+            <op name="start" timeout="60s" interval="0s" id="oreade_nginx-start-interval-0s"/>
+            <op name="stop" timeout="60s" interval="0s" id="oreade_nginx-stop-interval-0s"/>
+          </operations>
+          <meta_attributes id="oreade_nginx-meta_attributes">
+            <nvpair id="oreade_nginx-meta_attributes-migration-threshold" name="migration-threshold" value="2"/>
+            <nvpair id="oreade_nginx-meta_attributes-failure-timeout" name="failure-timeout" value="120s"/>
+          </meta_attributes>
+        </primitive>
+      </group>
+    </resources>
+    <constraints/>
+    <rsc_defaults>
+      <meta_attributes id="rsc_defaults-meta_attributes">
+        <nvpair id="rsc_defaults-meta_attributes-resource-stickiness" name="resource-stickiness" value="100"/>
+      </meta_attributes>
+    </rsc_defaults>
+  </configuration>
+  <status>
+    <node_state id="2" uname="n2" in_ccm="1797330927" crmd="1797330927" crm-debug-origin="do_state_transition" join="member" expected="member">
+      <transient_attributes id="2">
+        <instance_attributes id="status-2">
+          <nvpair id="status-2-.feature-set" name="#feature-set" value="3.20.0"/>
+        </instance_attributes>
+      </transient_attributes>
+      <lrm id="2">
+        <lrm_resources>
+          <lrm_resource id="oreade_vip" type="IPaddr2" class="ocf" provider="heartbeat">
+            <lrm_rsc_op id="oreade_vip_last_0" operation_key="oreade_vip_start_0" operation="start" crm-debug-origin="build_active_RAs" crm_feature_set="3.20.0" transition-key="1:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" transition-magic="0:0;1:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" exit-reason="" on_node="n2" call-id="35" rc-code="0" op-status="0" interval="0" last-rc-change="1797333608" exec-time="167" queue-time="0" op-digest="2255e3887aef9808acebec3b7b43d176"/>
+            <lrm_rsc_op id="oreade_vip_monitor_10000" operation_key="oreade_vip_monitor_10000" operation="monitor" crm-debug-origin="build_active_RAs" crm_feature_set="3.20.0" transition-key="2:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" transition-magic="0:0;2:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" exit-reason="" on_node="n2" call-id="36" rc-code="0" op-status="0" interval="10000" last-rc-change="1797333608" exec-time="302" queue-time="0" op-digest="acc24c673faeee1975f0bf0e3e501df1"/>
+          </lrm_resource>
+          <lrm_resource id="oreade_nginx" type="nginx" class="systemd">
+            <lrm_rsc_op id="oreade_nginx_last_0" operation_key="oreade_nginx_start_0" operation="start" crm-debug-origin="build_active_RAs" crm_feature_set="3.20.0" transition-key="3:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" transition-magic="0:0;3:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" exit-reason="" on_node="n2" call-id="37" rc-code="0" op-status="0" interval="0" last-rc-change="1797333611" exec-time="3207" queue-time="0" op-digest="f2317cad3d54cec5d7d7aa7d0bf35cf8"/>
+            <lrm_rsc_op id="oreade_nginx_monitor_15000" operation_key="oreade_nginx_monitor_15000" operation="monitor" crm-debug-origin="build_active_RAs" crm_feature_set="3.20.0" transition-key="4:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" transition-magic="0:0;4:11:0:5827a4d0-3d25-4d38-8287-085d543c3efb" exit-reason="" on_node="n2" call-id="38" rc-code="0" op-status="0" interval="15000" last-rc-change="1797333611" exec-time="0" queue-time="0" op-digest="02a5bcf940fc8d3239701acb11438d6a"/>
+          </lrm_resource>
+        </lrm_resources>
+      </lrm>
+    </node_state>
+    <node_state id="1" uname="n1" in_ccm="1797333695" crmd="1797333697" crm-debug-origin="controld_update_resource_history" join="member" expected="member">
+      <lrm id="1">
+        <lrm_resources>
+          <lrm_resource id="oreade_nginx" class="systemd" type="nginx">
+            <lrm_rsc_op id="oreade_nginx_last_0" operation_key="oreade_nginx_monitor_0" operation="monitor" crm-debug-origin="controld_update_resource_history" crm_feature_set="3.20.0" transition-key="4:12:7:5827a4d0-3d25-4d38-8287-085d543c3efb" transition-magic="0:7;4:12:7:5827a4d0-3d25-4d38-8287-085d543c3efb" exit-reason="" on_node="n1" call-id="8" rc-code="7" op-status="0" interval="0" last-rc-change="1797333697" exec-time="208" queue-time="0" op-digest="f2317cad3d54cec5d7d7aa7d0bf35cf8"/>
+          </lrm_resource>
+          <lrm_resource id="oreade_vip" class="ocf" provider="heartbeat" type="IPaddr2">
+            <lrm_rsc_op id="oreade_vip_last_0" operation_key="oreade_vip_monitor_0" operation="monitor" crm-debug-origin="controld_update_resource_history" crm_feature_set="3.20.0" transition-key="3:12:7:5827a4d0-3d25-4d38-8287-085d543c3efb" transition-magic="0:7;3:12:7:5827a4d0-3d25-4d38-8287-085d543c3efb" exit-reason="" on_node="n1" call-id="9" rc-code="7" op-status="0" interval="0" last-rc-change="1797333697" exec-time="946" queue-time="0" op-digest="2255e3887aef9808acebec3b7b43d176"/>
+          </lrm_resource>
+        </lrm_resources>
+      </lrm>
+      <transient_attributes id="1">
+        <instance_attributes id="status-1">
+          <nvpair id="status-1-.feature-set" name="#feature-set" value="3.20.0"/>
+        </instance_attributes>
+      </transient_attributes>
+    </node_state>
+  </status>
+</cib>
