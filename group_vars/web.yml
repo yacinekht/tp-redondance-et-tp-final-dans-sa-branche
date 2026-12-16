@@ -1,0 +1,5 @@
+oreade_vip: 192.168.56.100
+oreade_app_version: "1.0"
+oreade_docroot: /var/www/oreade
+oreade_worker_connections: 768
+oreade_site_name: oreade
