@@ -1,0 +1,39 @@
+- name: Installer l'agent Zabbix 2
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Pointer l'agent vers le serveur
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: "^{{ item.key }}="
+    line: "{{ item.key }}={{ item.value }}"
+  loop:
+    - { key: Server, value: "{{ zabbix_server_ip }}" }
+    - { key: ServerActive, value: "{{ zabbix_server_ip }}" }
+    - { key: Hostname, value: "{{ inventory_hostname }}" }
+  notify: Redemarrer agent zabbix
+
+- name: Definir les cles du cluster
+  ansible.builtin.copy:
+    dest: /etc/zabbix/zabbix_agent2.d/oreade-cluster.conf
+    content: |
+      UserParameter=cluster.nodes.online,sudo /usr/sbin/pcs status | awk '/\* Online:/{print NF-4}'
+      UserParameter=cluster.vip.local,ip -4 -o a | grep -cF 192.168.56.100/ || true
+    mode: "0644"
+  notify: Redemarrer agent zabbix
+
+- name: Autoriser l'agent a lire pcs status
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/zabbix-pcs
+    content: "zabbix ALL=(root) NOPASSWD: /usr/sbin/pcs status\n"
+    mode: "0440"
+    validate: "visudo -cf %s"
+
+- name: Activer et demarrer l'agent
+  ansible.builtin.service:
+    name: zabbix-agent2
+    state: started
+    enabled: true
