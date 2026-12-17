@@ -1,0 +1,12 @@
+=== n1 nodes.online ===
+2
+=== n2 nodes.online ===
+2
+=== n1 vip.local ===
+1
+=== n2 vip.local ===
+0
+=== git log --oneline ===
+7758eb4 Role monitoring: agent zabbix-agent2 sur n1/n2, cles cluster.nodes.online et cluster.vip.local
+b9eb554 OreadeTrack 1.1 - rolling update
+3792428 Role web Oreade - etat de reference v1.0
