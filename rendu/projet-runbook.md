@@ -34,6 +34,7 @@ Lab : VIP 192.168.56.100, nœuds n1 (.11) et n2 (.12), supervision Zabbix sur ad
 2. Cluster, sur chaque nœud : `pcs status` → chacun voit les 2 nœuds Online. S'il se voit seul, le réseau entre nœuds est coupé.
 3. Quorum, sur chaque nœud : `corosync-quorumtool -s` → `Quorate: Yes` avec 2 nœuds.
 4. Réseau, de n1 vers n2 : `ping -c 2 192.168.56.12` → réponses.
+5. Pare-feu, sur chaque nœud : `nft list ruleset` → aucune règle drop sur udp 5405.
 **Actions autorisées** sans escalade : lire et noter l'état (heure, sorties) ; si le total est 0, suivre la fiche « VIP indisponible ».
 **À ne surtout pas faire** : retirer la VIP à la main, redémarrer une VM, relancer le cluster sans avoir compris la cause, laisser des écritures continuer.
 **Escalade** : immédiate au responsable d'astreinte niveau 2 si les deux nœuds portent la VIP.
